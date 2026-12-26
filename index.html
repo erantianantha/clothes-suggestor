@@ -1,28 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Outfit Recommender</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <h1>Weather-Based Outfit Recommender</h1>
-        <div class="search-box">
-            <input type="text" id="cityInput" placeholder="Enter city name...">
-            <button onclick="getWeather()">Check</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daywear • Weather outfit planner</title>
+    <meta
+      name="description"
+      content="Plan what to wear over the next five days with illustrated outfit ideas for work, workouts and casual days."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><span>✳</span> daywear</strong
+      ><button id="unit" aria-label="Switch temperature unit">°C / °F</button>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>What to wear<span>?</span></h1>
+          <p>Five days of outfits, styled for the forecast.</p>
         </div>
-        <div class="weather-info">
-            <h2 id="cityName"></h2>
-            <p id="temperature"></p>
-            <p id="condition"></p>
+        <div class="lookup">
+          <form id="search">
+            <input
+              type="search"
+              id="city"
+              required
+              minlength="2"
+              maxlength="90"
+              placeholder="Search city or town"
+              aria-label="City or town"
+            /><button>Search</button>
+          </form>
+          <button id="locate">◎ Use my location</button>
+          <div class="privacy">
+            Find outfits and nearby clinics. Rounded coordinates go to
+            Open-Meteo and OpenStreetMap’s Overpass service.
+          </div>
+          <div id="matches"></div>
         </div>
-        <div class="outfit-suggestion">
-            <h3>Recommended Outfit</h3>
-            <p id="outfit"></p>
+      </section>
+      <div id="status" role="status"></div>
+      <button id="retry" hidden>Try again</button>
+      <section id="care" hidden>
+        <div class="line">
+          <h2 id="careTitle"></h2>
+          <select id="kind" aria-label="Facility type">
+            <option value="All">All facilities</option>
+            <option value="Clinic">Clinics</option>
+            <option value="Doctor">Doctors</option>
+            <option value="Hospital">Hospitals</option>
+          </select>
         </div>
-    </div>
-    <script src="script.js"></script>
-</body>
+        <p id="careStatus" role="status"></p>
+        <div id="nearby"></div>
+        <button id="careRetry" hidden>Retry listings</button>
+        <a id="careMap" target="_blank" rel="noopener noreferrer"
+          >Search clinics in Maps ↗</a
+        >
+        <p class="privacy">
+          Listings may be incomplete. Confirm services and hours before
+          visiting. ©
+          <a href="https://www.openstreetmap.org/copyright"
+            >OpenStreetMap contributors</a
+          >
+        </p>
+      </section>
+      <section id="planner" hidden>
+        <div class="line">
+          <h2 id="place"></h2>
+          <div id="occasion" role="group" aria-label="Occasion">
+            <button>Casual</button><button>Work</button><button>Active</button>
+          </div>
+        </div>
+        <div id="days" role="group" aria-label="Five-day forecast"></div>
+        <section class="look">
+          <div id="art"></div>
+          <article aria-live="polite">
+            <small id="day"></small>
+            <h2 id="headline"></h2>
+            <div id="weather"></div>
+            <ul id="items"></ul>
+            <p id="tip"></p>
+            <button id="pack">View packing list ↗</button>
+          </article>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Temperatures show how it feels. Location shares rounded coordinates
+        with Open-Meteo.</span
+      ><a href="https://open-meteo.com/">Open-Meteo · GeoNames ↗</a>
+    </footer>
+    <dialog id="bag" aria-labelledby="bagtitle">
+      <button id="close" aria-label="Close">×</button><small id="trip"></small>
+      <h2 id="bagtitle">Packing list</h2>
+      <p>One checklist for all five days.</p>
+      <div id="list"></div>
+      <button id="print">Print / PDF</button>
+    </dialog>
+  </body>
 </html>
