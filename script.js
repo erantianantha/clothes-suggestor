@@ -1,3 +1,4 @@
+import { findClinics, clearClinics } from "./clinics.js";
 import { forecast, styleFor } from "./outfit.js";
 import { illustrate } from "./art.js";
 const el = (id) => document.getElementById(id);
@@ -160,6 +161,7 @@ function failed(id, fn) {
   el("retry").onclick = fn;
 }
 async function load(p, remember = false) {
+  if (remember) findClinics(p);
   const id = start("Getting the forecast for " + p.name + "…");
   try {
     const params = new URLSearchParams({
@@ -221,6 +223,7 @@ el("search").onsubmit = (e) => {
 };
 el("city").oninput = () => start("");
 el("locate").onclick = () => {
+  clearClinics();
   const id = start("Finding your location…");
   function denied() {
     if (id === request)
@@ -230,12 +233,17 @@ el("locate").onclick = () => {
   if (!navigator.geolocation) return denied();
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => {
-      if (id === request)
-        load({
-          name: "Current location",
-          latitude: coords.latitude.toFixed(2),
-          longitude: coords.longitude.toFixed(2),
-        });
+      if (id !== request) return;
+      findClinics({
+        name: "your location",
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+      });
+      load({
+        name: "Current location",
+        latitude: coords.latitude.toFixed(2),
+        longitude: coords.longitude.toFixed(2),
+      });
     },
     denied,
     { timeout: 10000 },

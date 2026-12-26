@@ -341,3 +341,51 @@ input:checked + span {
     background: white;
   }
 }
+.privacy,
+#careStatus {
+  font-size: 13px;
+  color: #554e66;
+}
+#care {
+  padding: 20px;
+  background: #efeafb;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+#care .line {
+  margin: 0;
+}
+#care h2 {
+  font-size: 26px;
+}
+#kind {
+  font: inherit;
+  border-radius: 20px;
+  padding: 9px;
+  background: white;
+  color: inherit;
+}
+#nearby {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+#nearby div {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+}
+#nearby h3 {
+  margin: 6px 0;
+  line-height: 1.2;
+}
+#nearby p {
+  font-size: 14px;
+}
+#care a {
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  margin: 6px 14px 0 0;
+}

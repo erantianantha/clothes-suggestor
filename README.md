@@ -16,14 +16,20 @@ Open the packing list to combine all five days into a checklist and print or sav
 
 ## Run and test
 
-Use Node.js 24, Python 3 and Google Chrome.
+Use Node.js 24 and Google Chrome.
 
 ```sh
 npm ci
 npm test
 npm run build
 npm run e2e
-python3 -m http.server 8000 --directory dist
+node serve.js
 ```
 
-Visit [localhost](http://localhost:8000). The browser suite uses controlled forecasts for reproducible mobile, desktop and outage tests. Deploy the contents of dist over HTTPS for browser geolocation. Vercel settings are included.
+Visit [localhost](http://localhost:4198). The browser suite uses controlled forecasts for reproducible mobile, desktop and outage tests. Deploy the repository over HTTPS with Vercel so the api directory is available alongside the static build. Vercel settings are included.
+
+## Nearby clinics
+
+Use my location requests one browser position. An explicit city selection searches around that city centre. The default forecast does not trigger a clinic lookup. The browser rounds latitude and longitude to two decimals before requesting /api/clinics. The Vercel function uses [Overpass](https://overpass-api.de/) to fetch mapped facilities within 6 km of the rounded point. The browser calculates straight-line distance from the original point and shows up to six matches within 5 km by category. Location accuracy varies. No GPS coordinates are written to local storage.
+
+Listings © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Listings may be incomplete or outdated. Confirm services and hours directly. If the public service is unavailable, a Maps search is available. Following the Maps search link shares the rounded search centre with Google Maps. Directions links contain the facility coordinates.

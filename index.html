@@ -35,11 +35,39 @@
             /><button>Search</button>
           </form>
           <button id="locate">◎ Use my location</button>
+          <div class="privacy">
+            Find outfits and nearby clinics. Rounded coordinates go to
+            Open-Meteo and OpenStreetMap’s Overpass service.
+          </div>
           <div id="matches"></div>
         </div>
       </section>
       <div id="status" role="status"></div>
       <button id="retry" hidden>Try again</button>
+      <section id="care" hidden>
+        <div class="line">
+          <h2 id="careTitle"></h2>
+          <select id="kind" aria-label="Facility type">
+            <option value="All">All facilities</option>
+            <option value="Clinic">Clinics</option>
+            <option value="Doctor">Doctors</option>
+            <option value="Hospital">Hospitals</option>
+          </select>
+        </div>
+        <p id="careStatus" role="status"></p>
+        <div id="nearby"></div>
+        <button id="careRetry" hidden>Retry listings</button>
+        <a id="careMap" target="_blank" rel="noopener noreferrer"
+          >Search clinics in Maps ↗</a
+        >
+        <p class="privacy">
+          Listings may be incomplete. Confirm services and hours before
+          visiting. ©
+          <a href="https://www.openstreetmap.org/copyright"
+            >OpenStreetMap contributors</a
+          >
+        </p>
+      </section>
       <section id="planner" hidden>
         <div class="line">
           <h2 id="place"></h2>

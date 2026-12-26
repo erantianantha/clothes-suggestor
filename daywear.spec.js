@@ -10,6 +10,7 @@ const daily = {
 for (const width of [375, 1280])
   test("plan a trip at " + width, async ({ page, context }) => {
     await page.setViewportSize({ width, height: 810 });
+    await page.route("**/api/clinics?*", (r) => r.fulfill({ json: [] }));
     await context.grantPermissions(["geolocation"]);
     await context.setGeolocation({ latitude: 12.97165, longitude: 77.5911 });
     await page.route("https://api.open-meteo.com/**", (r) =>
@@ -81,4 +82,57 @@ test("recover after outage and location denial", async ({ page }) => {
   await page.locator("#locate").click();
   await expect(page.locator("#status")).toContainText("Location unavailable");
   await expect(page.locator("#planner")).toBeVisible();
+});
+test("location finds care even when forecasts fail", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 375, height: 810 });
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 12.97165, longitude: 77.5911 });
+  await page.route("https://api.open-meteo.com/**", (r) => r.abort());
+  await page.route("**/api/clinics?*", (r) =>
+    r.fulfill({
+      json: [
+        {
+          name: "Far hospital",
+          latitude: 12.99,
+          longitude: 77.59,
+          kind: "Hospital",
+        },
+        {
+          name: "Nearby clinic",
+          latitude: 12.972,
+          longitude: 77.59,
+          kind: "Clinic",
+          phone: "+91 1234567890",
+        },
+        {
+          name: "Outside radius",
+          latitude: 13.1,
+          longitude: 77.59,
+          kind: "Clinic",
+        },
+      ],
+    }),
+  );
+  await page.goto("/");
+  const sent = page.waitForRequest("**/api/clinics?*");
+  await page.locator("#locate").click();
+  expect(new URL((await sent).url()).search).toBe("?lat=12.97&lon=77.59");
+  await expect(page.locator("#nearby h3")).toHaveText([
+    "Nearby clinic",
+    "Far hospital",
+  ]);
+  await expect(page.locator('#nearby a[href^="tel"]')).toHaveAttribute(
+    "href",
+    "tel:+911234567890",
+  );
+  await page.locator("#kind").selectOption("Hospital");
+  await expect(page.locator("#nearby h3")).toHaveText(["Far hospital"]);
+  await page.locator("#kind").selectOption("Doctor");
+  await expect(page.locator("#careStatus")).toContainText("No matching");
+  expect(
+    await page.evaluate(() => document.body.scrollWidth),
+  ).toBeLessThanOrEqual(375);
 });
