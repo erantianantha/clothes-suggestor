@@ -20,7 +20,6 @@ body {
 header,
 .intro,
 .line,
-footer,
 form,
 #occasion,
 li,
@@ -227,12 +226,6 @@ li b {
   margin-top: 8px;
   width: 100%;
   padding: 13px;
-}
-footer {
-  padding: 22px 0;
-  font-size: 12px;
-  color: #595766;
-  flex-wrap: wrap;
 }
 a {
   color: inherit;
