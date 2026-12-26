@@ -72,7 +72,9 @@ function render() {
         ? "Light & breezy"
         : "Easy layers";
   el("weather").textContent =
-    look.condition + " · " + temp(day.low) +
+    look.condition +
+    " · " +
+    temp(day.low) +
     " – " +
     temp(day.high) +
     " · Precip. " +
