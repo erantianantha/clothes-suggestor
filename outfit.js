@@ -20,8 +20,8 @@ export function styleFor({high,low,rain,wind,code},occasion){
   const shorts = hot&&!work&&!wet&&low>=16
   const bottom = shorts?sport?'Running shorts':'Relaxed shorts':work?'Tailored trousers':sport?'Track pants':cold?'Lined trousers':hot?'Linen trousers':'Straight jeans'
   const shoes = snow?'Insulated boots':wet?'Waterproof shoes':sport?'Running shoes':work?'Loafers':'Low-top sneakers'
-  const layer = cold||low<4?wet?'Insulated raincoat':'Winter coat':wet?'Rain jacket':windy?'Windbreaker':low<16||high<21?work?'Blazer':'Light jacket':null
-  const extra = low<4?'Gloves and a warm hat':wet&&!windy&&code<95?'Compact umbrella':code<=2?'Sunglasses':null
+  const layer = cold||low<4?wet?'Insulated raincoat':'Winter coat':wet?'Rain jacket':windy?'Windbreaker':low<16||high<21||high-low>=10?work?'Blazer':'Light jacket':null
+  const extra = low<4?'Gloves and a warm hat':wet&&!windy&&code<95?'Compact umbrella':!wet&&code<=2?'Sunglasses':null
   const tip = snow?'Pick boots with a grippy sole and keep socks dry.':wet?'Choose a hood and water-resistant fabrics for wet spells.':windy?'A close-fitting outer layer will keep the wind out.':high-low>=10?'Pack an extra layer for the cooler hours.':hot?'Keep fabrics light and loose for the warmest hours.':'Start with comfortable layers you can take off as it warms up.'
   return {condition,top,bottom,shoes,layer,extra,tip,shorts,wet,cold,hot,work,sport}
 }
