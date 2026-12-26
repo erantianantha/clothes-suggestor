@@ -1,1 +1,13 @@
-{"name":"clothes-suggestor","private":true,"type":"module","scripts":{"test":"node --test outfit.test.js","e2e":"playwright test","build":"mkdir -p dist && cp index.html styles.css script.js outfit.js art.js dist/"},"devDependencies":{"@playwright/test":"^1.66.1"}}
+{
+  "name": "clothes-suggestor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test outfit.test.js",
+    "e2e": "playwright test",
+    "build": "mkdir -p dist && cp index.html styles.css script.js outfit.js art.js dist/"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
